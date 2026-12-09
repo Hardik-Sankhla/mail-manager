@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from mail_assistant import __version__
-from mail_assistant.api.routes import health
+from mail_assistant.api.routes import auth, dashboard, health, intelligence, mailboxes, operations, threads
 from mail_assistant.config import get_settings
 from mail_assistant.core import setup_logging
 from mail_assistant.core.database import close_engine
@@ -47,5 +47,12 @@ def create_app() -> FastAPI:
 
     # Register routes
     app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(mailboxes.router)
+    app.include_router(dashboard.router)
+    app.include_router(intelligence.router)
+    app.include_router(threads.router)
+    app.include_router(operations.router)
 
     return app
+

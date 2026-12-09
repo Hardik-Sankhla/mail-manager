@@ -1,1 +1,5 @@
-"""Gmail provider — stub for Phase 1 implementation."""
+"""Gmail provider package."""
+
+from mail_assistant.providers.gmail.provider import GmailProvider
+
+__all__ = ["GmailProvider"]

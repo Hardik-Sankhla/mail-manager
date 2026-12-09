@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     )
 
     # ── Database ──────────────────────────────────────────────
-    database_url: str = "postgresql+asyncpg://mailagent:mailagent@localhost:5432/mailagent"
+    database_url: str = "postgresql+asyncpg://mailagent:mailagent@localhost:5433/mailagent"
 
     # Synchronous URL for Alembic migrations
     @property
@@ -43,10 +43,8 @@ class Settings(BaseSettings):
     gmail_scopes: list[str] = Field(
         default=[
             "https://www.googleapis.com/auth/gmail.readonly",
-            "https://www.googleapis.com/auth/gmail.modify",
-            "https://www.googleapis.com/auth/gmail.labels",
         ],
-        description="OAuth scopes requested from Gmail. Minimum necessary.",
+        description="OAuth scopes requested from Gmail. Read-only for Phase 1.",
     )
 
     # ── Gemini AI ─────────────────────────────────────────────

@@ -3,6 +3,7 @@ import redis.asyncio as redis
 from arq.connections import RedisSettings
 
 from mail_assistant.config import get_settings
+from mail_assistant.workers.sync_tasks import sync_mailbox_task
 from mail_assistant.workers.tasks import classify_thread_task
 
 
@@ -29,7 +30,8 @@ class WorkerSettings:
     redis_settings = RedisSettings.from_dsn(settings.redis_url)
     
     functions = [
-        classify_thread_task
+        classify_thread_task,
+        sync_mailbox_task,
     ]
     
     on_startup = startup
